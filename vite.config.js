@@ -12,7 +12,7 @@ export default defineConfig({
     vueDevTools(),
     tailwindcss(),
   ],
-  base: '/frameagency/',
+  base: '/frame_agency/',
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
