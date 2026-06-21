@@ -1,27 +1,25 @@
 <template>
-  <section class="px-16 py-6">
-    <h2 class="font-merriweather font-light text-[clamp(2rem,4vw,3.875rem)] text-center mb-6">Часто задаваемые вопросы</h2>
+  <section class="px-4 md:px-16 py-10 md:py-6">
+    <h2 class="font-merriweather font-light text-[2rem] md:text-[clamp(2rem,4vw,3.875rem)] text-center mb-8 md:mb-6">
+      Часто задаваемые вопросы</h2>
 
-    <div class="max-w-4xl mx-auto bg-[#ede9e9] rounded-[20px] px-10 space-y-2">
+    <div class="max-w-4xl mx-auto bg-[#ede9e9] rounded-[20px] px-4 md:px-10 space-y-2">
       <div v-for="(item, i) in faqs" :key="i">
-        <button
-          class="w-full flex items-center gap-6 py-5 text-left group"
-          @click="toggle(i)"
-        >
-          <span class="font-merriweather font-light text-5xl text-neutral-400 w-16 shrink-0">
+        <button class="w-full flex items-center gap-3 md:gap-6 py-4 md:py-5 text-left group" @click="toggle(i)">
+          <span class="font-merriweather font-light text-[1.5rem] md:text-5xl text-neutral-400 w-10 md:w-16 shrink-0">
             {{ String(i + 1).padStart(2, '0') }}
           </span>
-          <span class="font-inter font-light text-xl flex-1 leading-snug group-hover:opacity-70 transition-opacity">
+          <span
+            class="font-inter font-light text-sm md:text-xl flex-1 leading-snug group-hover:opacity-70 transition-opacity">
             {{ item.q }}
           </span>
-          <span class="text-2xl font-light text-neutral-500 shrink-0 transition-transform duration-300" :class="{ 'rotate-45': open === i }">
+          <span class="text-xl md:text-2xl font-light text-neutral-500 shrink-0 transition-transform duration-300"
+            :class="{ 'rotate-45': open === i }">
             +
           </span>
         </button>
-        <div
-          v-show="open === i"
-          class="pl-22 pb-5 font-inter font-light text-base leading-relaxed text-neutral-700"
-        >
+        <div v-show="open === i"
+          class="pl-13 md:pl-22 pb-4 md:pb-5 font-inter font-light text-sm md:text-base leading-relaxed text-neutral-700">
           {{ item.a }}
         </div>
         <hr class="border-black/15" />
